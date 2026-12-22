@@ -19,7 +19,7 @@ def check_stock():
         )
         page = context.new_page()
         try:
-            page.goto(URL, wait_until="networkidle", timeout=30000)
+            page.goto(URL, wait_until="networkidle", timeout=60000)
             page.wait_for_timeout(3000)
             body_text = page.inner_text("body")
         finally:
