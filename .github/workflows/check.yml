@@ -1,0 +1,29 @@
+name: Fanding Stock Monitor
+
+on:
+  schedule:
+    # 5분마다 실행 (GitHub 서버 특성상 실제로는 5~10분 간격으로 동작할 수 있습니다)
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # 수동 테스트 실행 버튼 활성화
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 패키지 및 브라우저 설치
+        run: |
+          pip install playwright requests
+          playwright install chromium
+
+      - name: 모니터링 스크립트 실행
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python monitor.py
